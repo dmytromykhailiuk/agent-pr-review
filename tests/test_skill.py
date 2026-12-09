@@ -209,6 +209,11 @@ class RunFlowTest(unittest.TestCase):
         self.assertIn("$VL collect --run <id>", self.run)
         self.assertIn("agents/verify-reviewer.md", self.run)
 
+    def test_worker_starts_agents_in_the_foreground(self):
+        self.assertIn("A worker ignores `run_in_background: true`", self.run)
+        self.assertIn("in the foreground", self.run)
+        self.assertIn("A **session** starts them in the background (`run_in_background: true`)", self.run)
+
     def test_closing_order(self):
         order = ["$VL judge --run <id>", "$APR render --workdir", "$APR prune --auto --keep <html> --json",
                  "$APR cleanup --workdir <workdir> --json"]
@@ -281,7 +286,7 @@ class DocsTest(unittest.TestCase):
 
     def test_changelog_release_heading(self):
         text = CHANGELOG.read_text(encoding="utf-8")
-        self.assertRegex(text, r"(?m)^## 0\.1\.0$")
+        self.assertRegex(text, r"(?m)^## 0\.1\.1$")
         self.assertNotIn("Unreleased", text)
 
 

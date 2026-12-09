@@ -102,7 +102,9 @@ The flow never changes the user's checkout: `$APR` finds the clone and every lat
        specialists. Triage decides on them.
    - **vault task:** `$APR task vault --workdir <workdir> --json`.
 
-   Then, in one message, start every agent in the background (`run_in_background: true`):
+   Then start every agent in one message. A **session** starts them in the background (`run_in_background: true`). A
+   **worker** (its prompt starts with `Run the review-pr flow:`) starts them in the foreground, so its turn ends only
+   once they returned. A worker ignores `run_in_background: true` in vloop's `next:` header and in `/verify-review` §2: it starts every Agent call in one message in the foreground and continues with "As the agents finish" once they all returned. The agents:
    - every role the vloop `next:` lines print, exactly as `/verify-review` §2 does: the Agent tool with the printed
      `subagent_type`, the printed prompt and the printed model. If a role's agent is not installed, use a general-purpose
      agent whose prompt starts with `Read <vloop plugin>/agents/<agent>.md and follow it as your instructions.`
@@ -111,7 +113,7 @@ The flow never changes the user's checkout: `$APR` finds the clone and every lat
      is not installed, a general-purpose agent whose prompt starts with
      `Read ${CLAUDE_PLUGIN_ROOT}/agents/pr-vault-check.md and follow it as your instructions.` followed by the task.
 
-   If a `next:` line is a `$VL spawn <role> --run <id>` line instead, run it as its own background Bash call. Exit 3:
+   If a `next:` line is a `$VL spawn <role> --run <id>` line instead, run it as its own background Bash call, also in a worker: the herdr-agent race for these calls is closed only by herdr-agents 0.5.3. Exit 3:
    a session shows the dialog and asks the user (never answers it), then runs what they chose and
    `$VL spawn-wait <role> --run <id>`; a worker cannot ask, so it reports the blocked role in the report. Exit 4: later
    `$VL spawn-wait <role> --run <id>`.
@@ -124,11 +126,12 @@ The flow never changes the user's checkout: `$APR` finds the clone and every lat
    - When every vloop role is in: `$VL judge --run <id>`. Keep its printed report for the report.
 5. **Visual mode** (`mode: visual`):
    - `$APR task visual-reviewer --workdir <workdir> --json`;
-   - start `Agent(subagent_type="agent-verify-loop:verify-reviewer")` in the background with the content of the
+   - start `Agent(subagent_type="agent-verify-loop:verify-reviewer")` with the content of the
      `task_file` as its prompt. If that agent is not installed, use a general-purpose agent whose prompt starts with
      `Read <path> and follow it as your instructions.` followed by the task, where `<path>` is
      `<vloop plugin>/agents/verify-reviewer.md` (from `tools.vloop`), else the newest
-     `~/.claude/plugins/cache/*/agent-verify-loop/*/agents/verify-reviewer.md`;
+     `~/.claude/plugins/cache/*/agent-verify-loop/*/agents/verify-reviewer.md`. A session starts it in the background
+     (`run_in_background: true`); a worker starts it in the foreground, as in step 4, and continues once it returned;
    - pipe its final message into `$APR record reviewer --workdir <workdir> <<'APR_EOF'` + the final message + `APR_EOF`.
 
    There is no triage, no specialist and no vault check in visual mode.

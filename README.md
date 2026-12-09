@@ -104,7 +104,7 @@ validates and stores them.
 Inside Herdr (with the herdr-agents plugin), the main session at depth 0 runs in orchestrator
 mode and runs no commands itself. There `/review-pr` launches exactly one non-interactive worker tab
 (`herdr-agent run review-pr`, sonnet/medium for a review, haiku/low for `clean`) with the session's folder as its cwd.
-The worker runs the flow and starts the reviewers with the Agent tool; main relays its report unchanged.
+The worker runs the flow and starts the reviewers with the Agent tool in the foreground and waits for them; main relays its report unchanged.
 
 A worker cannot ask questions, so it hands back:
 
@@ -145,7 +145,7 @@ accepted). Errors go to stderr as `{"error": "<code>", "message": "..."}` with e
 
 | Command | Arguments | Output |
 |---|---|---|
-| `version` | `--json` | `{"name":"agent-pr-review","version":"0.1.0","contract":1}` |
+| `version` | `--json` | `{"name":"agent-pr-review","version":"0.1.1","contract":1}` |
 | `resolve <url>` | `--cwd <dir>` `[--clone <path>]` | the PR JSON: host, repo, id, title, refs and SHAs, `clones`, `clone`, `vault`, `mode`, `reason`, `tools` |
 | `prepare` | `--pr-file <path>` | `{"workdir","mode","worktree"?,"patch","files","additions","deletions","vloop_target"?,"brief_file"?}` |
 | `task <vault\|visual-reviewer>` | `--workdir <dir>` | `{"role","agent","task_file"}` |

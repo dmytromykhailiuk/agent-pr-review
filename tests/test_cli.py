@@ -31,7 +31,7 @@ class VersionTest(IsolatedTestCase):
     def test_version_json_matches_contract(self):
         res = self.run_cli("version", "--json")
         self.assertEqual(res.returncode, 0, res.stderr)
-        self.assertEqual(res.json(), {"name": "agent-pr-review", "version": "0.1.0", "contract": 1})
+        self.assertEqual(res.json(), {"name": "agent-pr-review", "version": "0.1.1", "contract": 1})
 
     def test_version_without_json_flag_still_prints_json(self):
         res = self.run_cli("version")
