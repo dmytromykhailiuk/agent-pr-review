@@ -1,0 +1,16 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEyMzQ1",
+    "is_bot": false,
+    "login": "octocat",
+    "name": "The Octocat"
+  },
+  "baseRefName": "main",
+  "baseRefOid": "1111111111111111111111111111111111111111",
+  "body": "Adds bounded retries to the publisher.\n\nFixes #42.",
+  "headRefName": "feature/retry",
+  "headRefOid": "2222222222222222222222222222222222222222",
+  "number": 7,
+  "title": "Add publish retry",
+  "url": "https://github.com/acme/payments/pull/7"
+}

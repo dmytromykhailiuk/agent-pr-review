@@ -1,0 +1,19 @@
+{
+  "contract": 2,
+  "schema": 2,
+  "conventions": [
+    {
+      "link": "payments/conventions/retry-policy",
+      "title": "Retry policy",
+      "kind": "convention",
+      "level": "must",
+      "rule": "Every retry counter resets after a successful send.",
+      "scope_match": [
+        "src/**"
+      ],
+      "status": "active"
+    }
+  ],
+  "architecture": [],
+  "adrs": []
+}

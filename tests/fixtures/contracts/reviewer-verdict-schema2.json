@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "role": "reviewer",
+  "run_id": null,
+  "attempt": 1,
+  "mode": "full",
+  "verdict": "fail",
+  "summary": "One blocking correctness defect in the retry counter; the rest is minor.",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "blocker",
+      "confidence": "high",
+      "category": "correctness",
+      "file": "src/publisher.ts",
+      "line": 3,
+      "end_line": 7,
+      "title": "Retry counter never resets",
+      "problem": "attempts only reset in the constructor, so a second failure after a success gives up too early.",
+      "scenario": "Publish fails twice, then succeeds; the next failure gives up after one retry.",
+      "suggestion": "Reset this.attempts = 0 after a successful send.",
+      "guardrail_ref": "[[conventions/retry-policy]]",
+      "status": "new",
+      "evidence_ref": "src/publisher.ts:3"
+    },
+    {
+      "id": "R2",
+      "severity": "minor",
+      "confidence": "medium",
+      "category": "maintainability",
+      "file": "src/cache.ts",
+      "line": null,
+      "title": "Stale comment",
+      "problem": "The comment still mentions the old TTL.",
+      "suggestion": "Update the comment."
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "S1",
+      "file": "src/publisher.ts",
+      "line": 20,
+      "text": "Add a test for the retry reset."
+    }
+  ],
+  "rechecked": [],
+  "coverage": {
+    "files_reviewed": 2,
+    "files_skipped": [],
+    "note": ""
+  },
+  "unknown_extra_field": {
+    "kept": true
+  }
+}

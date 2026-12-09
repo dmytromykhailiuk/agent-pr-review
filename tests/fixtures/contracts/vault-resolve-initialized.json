@@ -1,0 +1,30 @@
+{
+  "slug": "payments",
+  "initialized": true,
+  "vault_dir": "/home/dev/claude-vault/payments",
+  "vault_root": "/home/dev/claude-vault",
+  "link_prefix": "payments/",
+  "work_dir": "/home/dev/claude-vault/.work/payments",
+  "layout": "shared",
+  "dir_setting": "~/claude-vault/{project}",
+  "dir_source": "env CLAUDE_VAULT_DIR",
+  "vault_git": "own",
+  "repo_root": "/home/dev/work/payments",
+  "main_root": "/home/dev/work/payments",
+  "remote": "github.com/acme/payments",
+  "default_branch": "main",
+  "branch": "main",
+  "target": "origin/main",
+  "target_sha": "588942df68993c052ae4b6b27cd487eb6b045c16",
+  "head_matches_target": true,
+  "code_root": "/home/dev/work/payments",
+  "last_synced": null,
+  "commits_behind": null,
+  "skill_dir": "/home/dev/.claude/plugins/cache/agent-vault/agent-vault/0.3.4/skills/vault",
+  "cli": "/home/dev/.claude/plugins/cache/agent-vault/agent-vault/0.3.4/skills/vault/bin/vault",
+  "vloop": {
+    "cli": "/home/dev/.claude/plugins/cache/agent-verify-loop/agent-verify-loop/0.5.3/skills/verify-loop/bin/vloop",
+    "version": "0.5.3",
+    "contract": 1
+  }
+}

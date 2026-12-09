@@ -1,0 +1,19 @@
+{
+  "name": "agent-pr-review",
+  "owner": {
+    "name": "dmytromykhailiuk"
+  },
+  "metadata": {
+    "description": "Pull request review with a read-only HTML diff page for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "agent-pr-review",
+      "source": "./",
+      "description": "Review a GitHub or AWS CodeCommit pull request with the agent-verify-loop reviewers and a vault check, and get a read-only GitHub-style HTML diff page.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": ["pull-request", "code-review", "github", "codecommit", "claude-code"]
+    }
+  ]
+}

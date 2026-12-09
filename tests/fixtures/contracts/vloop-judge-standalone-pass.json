@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "run_id": "20261209-101500-payments-7c1e",
+  "attempt": 1,
+  "kind": "standalone",
+  "result": "pass",
+  "escalate": null,
+  "roles": {
+    "reviewer": {
+      "state": "pass",
+      "carried": false,
+      "carried_from": null,
+      "verdict_path": "attempt-1/reviewer.json",
+      "blocking": 0,
+      "minor": 1,
+      "suggestions": 1,
+      "downgraded": 0,
+      "reasons": [],
+      "blocking_by_severity": {
+        "blocker": 0,
+        "major": 0
+      },
+      "notes": [],
+      "verdict": "pass",
+      "mode": "full"
+    },
+    "perf": {
+      "state": "pass",
+      "carried": false,
+      "carried_from": null,
+      "verdict_path": "attempt-1/perf.json",
+      "blocking": 0,
+      "minor": 1,
+      "suggestions": 0,
+      "downgraded": 0,
+      "reasons": [],
+      "blocking_by_severity": {
+        "blocker": 0,
+        "major": 0
+      },
+      "notes": [],
+      "advisory": true,
+      "verdict": "pass",
+      "mode": "full"
+    }
+  },
+  "findings": [
+    {
+      "role": "reviewer",
+      "id": "R1",
+      "severity": "minor",
+      "blocking": false,
+      "late": false,
+      "stuck": false,
+      "waived": false,
+      "downgraded_from": null,
+      "downgrade_reason": null,
+      "category": "other",
+      "confidence": "high",
+      "file": "src/cache.ts",
+      "line": 10,
+      "title": "Stale comment",
+      "problem": "The comment still mentions the old TTL.",
+      "scenario": "",
+      "suggestion": "Update the comment.",
+      "check_id": null,
+      "expected": null,
+      "actual": null,
+      "repro": [],
+      "evidence": [],
+      "dispute": null,
+      "status": "new",
+      "criterion": "",
+      "command": "",
+      "url": "",
+      "missed_earlier": false,
+      "carried": false,
+      "duplicate_of": null
+    },
+    {
+      "role": "perf",
+      "id": "PF1",
+      "severity": "minor",
+      "blocking": false,
+      "late": false,
+      "stuck": false,
+      "waived": false,
+      "downgraded_from": null,
+      "downgrade_reason": null,
+      "category": "performance",
+      "confidence": "high",
+      "file": "src/cache.ts",
+      "line": 30,
+      "title": "Linear scan on every lookup",
+      "problem": "The cache scans an array on each get.",
+      "scenario": "",
+      "suggestion": "Use a Map.",
+      "check_id": null,
+      "expected": null,
+      "actual": null,
+      "repro": [],
+      "evidence": [],
+      "dispute": null,
+      "status": "new",
+      "criterion": "",
+      "command": "",
+      "url": "",
+      "missed_earlier": false,
+      "carried": false,
+      "duplicate_of": null,
+      "evidence_ref": "src/cache.ts:30",
+      "measurement": "",
+      "wcag": ""
+    }
+  ],
+  "suggestions": [
+    {
+      "role": "reviewer",
+      "id": "S1",
+      "text": "Add a test for the retry reset.",
+      "file": "src/publisher.ts",
+      "line": 20
+    }
+  ],
+  "unverified": [],
+  "warnings": [],
+  "browser_consent": null,
+  "failed_attempts": 0,
+  "inconclusive_streak": 0,
+  "max_failed": 3,
+  "max_inconclusive": 2,
+  "elapsed_s": 187.0,
+  "counters_before": {
+    "failed_attempts": 0,
+    "inconclusive_streak": 0
+  },
+  "roles_order": [
+    "reviewer",
+    "perf"
+  ],
+  "status_line": "verify-review · attempt 1 · review PASS · perf PASS (1 advisory) · 3m07s"
+}

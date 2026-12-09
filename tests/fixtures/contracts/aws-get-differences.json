@@ -1,0 +1,49 @@
+{
+  "differences": [
+    {
+      "beforeBlob": {
+        "blobId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+        "path": "src/publisher.ts",
+        "mode": "100644"
+      },
+      "afterBlob": {
+        "blobId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
+        "path": "src/publisher.ts",
+        "mode": "100644"
+      },
+      "changeType": "M"
+    },
+    {
+      "afterBlob": {
+        "blobId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1",
+        "path": "src/retry.ts",
+        "mode": "100644"
+      },
+      "changeType": "A"
+    },
+    {
+      "beforeBlob": {
+        "blobId": "ccccccccccccccccccccccccccccccccccccccc1",
+        "path": "src/legacy.ts",
+        "mode": "100644"
+      },
+      "changeType": "D"
+    },
+    {
+      "beforeBlob": {
+        "blobId": "ddddddddddddddddddddddddddddddddddddddd1",
+        "path": "src/old-queue.ts",
+        "mode": "100644"
+      },
+      "changeType": "D"
+    },
+    {
+      "afterBlob": {
+        "blobId": "ddddddddddddddddddddddddddddddddddddddd1",
+        "path": "src/queue.ts",
+        "mode": "100644"
+      },
+      "changeType": "A"
+    }
+  ]
+}

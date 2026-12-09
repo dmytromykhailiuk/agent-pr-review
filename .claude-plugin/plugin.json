@@ -1,0 +1,10 @@
+{
+  "name": "agent-pr-review",
+  "version": "0.1.0",
+  "description": "Review a GitHub or AWS CodeCommit pull request with the agent-verify-loop reviewers and a vault check, and get a read-only GitHub-style HTML diff page.",
+  "author": {
+    "name": "dmytromykhailiuk"
+  },
+  "license": "MIT",
+  "keywords": ["pull-request", "code-review", "github", "codecommit", "claude-code", "skills"]
+}

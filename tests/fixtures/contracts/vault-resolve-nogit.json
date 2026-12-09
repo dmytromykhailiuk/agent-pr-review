@@ -1,0 +1,30 @@
+{
+  "slug": null,
+  "initialized": false,
+  "vault_dir": null,
+  "vault_root": "/home/dev/claude-vault",
+  "link_prefix": "",
+  "work_dir": "/home/dev/claude-vault/.work/_",
+  "layout": "shared",
+  "dir_setting": "~/claude-vault/{project}",
+  "dir_source": "env CLAUDE_VAULT_DIR",
+  "vault_git": "own",
+  "repo_root": null,
+  "main_root": null,
+  "remote": "",
+  "default_branch": null,
+  "branch": null,
+  "target": null,
+  "target_sha": null,
+  "head_matches_target": false,
+  "code_root": null,
+  "last_synced": null,
+  "commits_behind": null,
+  "skill_dir": "/home/dev/.claude/plugins/cache/agent-vault/agent-vault/0.3.4/skills/vault",
+  "cli": "/home/dev/.claude/plugins/cache/agent-vault/agent-vault/0.3.4/skills/vault/bin/vault",
+  "vloop": {
+    "cli": "/home/dev/.claude/plugins/cache/agent-verify-loop/agent-verify-loop/0.5.3/skills/verify-loop/bin/vloop",
+    "version": "0.5.3",
+    "contract": 1
+  }
+}

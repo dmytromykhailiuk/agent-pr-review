@@ -1,0 +1,16 @@
+[
+  {
+    "link": "payments/features/publisher",
+    "title": "Publisher",
+    "summary": "Publishes events with bounded retries.",
+    "type": "feature",
+    "stale": false
+  },
+  {
+    "link": "payments/decisions/dec-0004-cache-ttl",
+    "title": "Cache TTL is five minutes",
+    "summary": "The cache TTL stays at five minutes.",
+    "type": "decision",
+    "stale": true
+  }
+]

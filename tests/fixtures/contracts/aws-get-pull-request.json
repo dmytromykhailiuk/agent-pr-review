@@ -1,0 +1,27 @@
+{
+  "pullRequest": {
+    "pullRequestId": "123",
+    "title": "Add publish retry",
+    "description": "Adds bounded retries to the publisher.",
+    "lastActivityDate": "2026-12-08T14:21:09.000000+00:00",
+    "creationDate": "2026-12-08T10:02:41.000000+00:00",
+    "pullRequestStatus": "OPEN",
+    "authorArn": "arn:aws:sts::123456789012:assumed-role/Developer/alice.smith",
+    "pullRequestTargets": [
+      {
+        "repositoryName": "payments-service",
+        "sourceReference": "refs/heads/feature/retry",
+        "destinationReference": "refs/heads/main",
+        "destinationCommit": "3333333333333333333333333333333333333333",
+        "sourceCommit": "4444444444444444444444444444444444444444",
+        "mergeBase": "5555555555555555555555555555555555555555",
+        "mergeMetadata": {
+          "isMerged": false
+        }
+      }
+    ],
+    "clientRequestToken": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+    "revisionId": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b",
+    "approvalRules": []
+  }
+}
