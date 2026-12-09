@@ -145,7 +145,7 @@ accepted). Errors go to stderr as `{"error": "<code>", "message": "..."}` with e
 
 | Command | Arguments | Output |
 |---|---|---|
-| `version` | `--json` | `{"name":"agent-pr-review","version":"0.1.1","contract":1}` |
+| `version` | `--json` | `{"name":"agent-pr-review","version":"0.1.2","contract":1}` |
 | `resolve <url>` | `--cwd <dir>` `[--clone <path>]` | the PR JSON: host, repo, id, title, refs and SHAs, `clones`, `clone`, `vault`, `mode`, `reason`, `tools` |
 | `prepare` | `--pr-file <path>` | `{"workdir","mode","worktree"?,"patch","files","additions","deletions","vloop_target"?,"brief_file"?}` |
 | `task <vault\|visual-reviewer>` | `--workdir <dir>` | `{"role","agent","task_file"}` |

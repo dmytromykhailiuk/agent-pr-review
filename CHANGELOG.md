@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Test fixtures use the placeholder host `github.enterprise.example` instead of a real internal hostname.
+
 ## 0.1.1
 
 - A `review-pr` worker now starts its reviewer agents (vloop roles, `pr-vault-check`, `visual-reviewer`) in the foreground, so its turn ends only once they returned. Before, it started them in the background and herdr-agent (< 0.5.3) closed the worker with an interim message. `$VL spawn` lines stay background Bash calls; only herdr-agents 0.5.3 protects them from the race.
